@@ -212,8 +212,20 @@ def main() -> int:
     <a href="#about">关于</a>
   </nav>
   <p class="header-note"><span>{year}</span><i>摄影集</i></p>
+  <button class="audio-toggle" id="audio-toggle" type="button" aria-pressed="false" aria-label="配乐《微光》" title="播放配乐《微光》">
+    <span class="eq audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="audio-toggle-label">配乐</span>
+  </button>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-overlay" aria-label="打开目录"><span>目录</span><i aria-hidden="true"></i></button>
 </header>
+
+<aside class="audio-prompt" id="audio-prompt" aria-label="配乐《微光》" hidden>
+  <button class="audio-prompt-play" id="audio-prompt-play" type="button" aria-label="播放配乐《微光》">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="audio-prompt-copy"><small>ORIGINAL SCORE / 点击播放</small><strong>微光 <i>A LITTLE LIGHT</i></strong></span>
+  </button>
+  <button class="audio-prompt-close" id="audio-prompt-close" type="button" aria-label="关闭配乐提示">×</button>
+</aside>
 
 <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
   <div class="menu-panel" role="dialog" aria-modal="true" aria-label="目录">
@@ -347,6 +359,7 @@ def main() -> int:
         <h2 class="about-title">把走过的路，<br>重新排成一本<span class="accent-word">书</span>。</h2>
         <p class="about-copy">《途中》收录了 {author} 在 {year} 年拍摄的 {total_photos} 张照片，地点跨越上海、东京、京都、南京、青岛等 {total_cities} 座城市。网站以 {total_chapters} 个篇章重新编排这些影像，让它们从地名之外，获得另一种阅读的顺序。</p>
         <p class="about-copy">照片保留各自原本的比例，网页端使用轻量版本；所有地点标注来自拍摄时的记录。愿你在某一帧前停下来，想起自己的某一段路。</p>
+        <p class="about-copy">原创配乐《微光》为这本摄影集而作，是一段首尾相接、循环播放的氛围乐；可在页首随时开启或暂停。</p>
       </div>
       <div class="about-side">
         <dl class="colophon">
@@ -356,6 +369,7 @@ def main() -> int:
           <div><dt>影像</dt><dd>{total_photos} 帧</dd></div>
           <div><dt>城市</dt><dd>{total_cities} 座 · {total_chapters} 个篇章</dd></div>
           <div><dt>形式</dt><dd>静态摄影网站</dd></div>
+          <div><dt>配乐</dt><dd>《微光》 <i>A LITTLE LIGHT</i></dd></div>
           <div><dt>首版</dt><dd>{year}.12</dd></div>
         </dl>
         <div class="about-links">
@@ -454,8 +468,9 @@ def main() -> int:
 
   {footer_html}
   {lightbox_html}
-  <noscript><div class="noscript-note">这是《途中》的静态影像集。启用 JavaScript 后可使用灯箱与筛选；直接点击照片也可查看大图。</div></noscript>
+  <noscript><div class="noscript-note">这是《途中》的静态影像集。启用 JavaScript 后可使用灯箱、筛选与原创配乐；直接点击照片也可查看大图。</div></noscript>
   <script src="data/photos.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </body>
 </html>

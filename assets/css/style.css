@@ -380,6 +380,142 @@ ul {
   display: flex;
 }
 
+/* ----- Original score ----------------------------------------------------- */
+.audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: clamp(16px, 2vw, 28px);
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: currentColor;
+  cursor: pointer;
+  font: 600 9px/1 var(--sans);
+  letter-spacing: 0.18em;
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
+}
+.audio-toggle:hover,
+.audio-toggle:focus-visible {
+  opacity: 1;
+}
+.audio-toggle:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.audio-toggle:disabled .eq i {
+  animation: none;
+}
+.audio-toggle-label {
+  padding-top: 1px;
+}
+.eq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 14px;
+  height: 12px;
+  flex: none;
+}
+.eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleY(0.35);
+  transform-origin: 50% 100%;
+}
+.eq i:nth-child(1) { animation-delay: 0s; }
+.eq i:nth-child(2) { animation-delay: 0.18s; }
+.eq i:nth-child(3) { animation-delay: 0.34s; }
+.eq i:nth-child(4) { animation-delay: 0.1s; }
+.audio-toggle.is-playing .eq i,
+.audio-prompt .eq i {
+  animation: eqPulse 1.2s ease-in-out infinite;
+  opacity: 1;
+}
+.audio-toggle.is-playing .eq i {
+  background: var(--red);
+}
+.audio-prompt {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 30px);
+  z-index: 1300;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  max-width: min(340px, calc(100vw - 28px));
+  padding: 8px 8px 8px 10px;
+  color: var(--cream);
+  background: rgba(23, 21, 19, 0.94);
+  border: 1px solid rgba(243, 238, 230, 0.17);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.26);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  animation: audioPromptIn 0.6s var(--ease) both;
+}
+.audio-prompt[hidden] {
+  display: none;
+}
+.audio-prompt-play {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.audio-prompt-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.audio-prompt-copy small {
+  font: 600 8px/1 var(--sans);
+  letter-spacing: 0.15em;
+  opacity: 0.58;
+  white-space: nowrap;
+}
+.audio-prompt-copy strong {
+  font: 500 15px/1.1 var(--display-cn);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.audio-prompt-copy strong i {
+  margin-left: 4px;
+  font: 400 11px/1 var(--display-en);
+  font-style: italic;
+  letter-spacing: 0.1em;
+  opacity: 0.66;
+}
+.audio-prompt-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: 400 20px/1 var(--display-en);
+  opacity: 0.52;
+  transition: opacity 0.2s ease;
+}
+.audio-prompt-close:hover,
+.audio-prompt-close:focus-visible {
+  opacity: 1;
+}
+
 /* ----- Chapter rail ------------------------------------------------------- */
 .chapter-rail {
   position: fixed;
@@ -1919,6 +2055,14 @@ ul {
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@keyframes audioPromptIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ----- Responsive --------------------------------------------------------- */
 @media (max-width: 1240px) {
@@ -1952,6 +2096,10 @@ ul {
   .desktop-nav,
   .header-note {
     display: none;
+  }
+  .audio-toggle {
+    margin-left: auto;
+    margin-right: 10px;
   }
   .menu-toggle {
     display: flex;
@@ -2065,6 +2213,11 @@ ul {
     right: auto;
     left: var(--page-pad);
     bottom: 24px;
+  }
+  /* On phones the scroll cue shares the lower-left corner with the music
+     invitation; hide the cue only while that invitation is on screen. */
+  .audio-prompt-open .hero-scroll {
+    display: none;
   }
   .scroll-line {
     height: 40px;
