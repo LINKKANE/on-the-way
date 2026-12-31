@@ -11,6 +11,7 @@
   const prompt = doc.getElementById("audio-prompt");
   const promptPlay = doc.getElementById("audio-prompt-play");
   const promptClose = doc.getElementById("audio-prompt-close");
+  const promptLabel = prompt ? prompt.querySelector(".audio-prompt-copy small") : null;
 
   if (!toggle) return;
 
@@ -93,11 +94,20 @@
     }
   }
 
+  function setLoading(loading) {
+    toggle.classList.toggle("is-loading", loading);
+    toggle.setAttribute("aria-busy", loading ? "true" : "false");
+    if (promptLabel) {
+      promptLabel.textContent = loading ? "ORIGINAL SCORE / 正在载入" : "ORIGINAL SCORE / 点击播放";
+    }
+  }
+
   function hidePrompt() {
     window.clearTimeout(promptTimer);
     promptTimer = 0;
     if (prompt) prompt.hidden = true;
     doc.documentElement.classList.remove("audio-prompt-open");
+    setLoading(false);
   }
 
   function showPrompt() {
@@ -182,7 +192,7 @@
     const context = ensureContext();
     if (!context) return Promise.reject(new Error("AudioContext unavailable"));
 
-    loadPromise = fetch(AUDIO_URL)
+    loadPromise = fetch(AUDIO_URL, { priority: "high" })
       .then((response) => {
         if (!response.ok) throw new Error(`Audio request failed: ${response.status}`);
         return response.arrayBuffer();
@@ -295,6 +305,7 @@
     if (mutedByUser && !explicit) return;
 
     startPending = true;
+    setLoading(true);
     clearSuspendTimer();
     const token = ++playRequest;
 
@@ -315,6 +326,7 @@
       fadeGainTo(TARGET_VOLUME, FADE_IN_SECONDS);
       desiredPlaying = true;
       startPending = false;
+      setLoading(false);
 
       if (explicit || pendingExplicit) {
         pendingExplicit = false;
@@ -328,6 +340,7 @@
     } catch (error) {
       if (token !== playRequest) return;
       startPending = false;
+      setLoading(false);
       const blocked = error && (error.code === "AUDIO_BLOCKED" || error.name === "NotAllowedError");
       if (blocked) {
         if (!mutedByUser) {
@@ -351,6 +364,7 @@
     pendingExplicit = false;
     desiredPlaying = false;
     clearSuspendTimer();
+    setLoading(false);
     syncUI(false);
 
     if (!audioContext || !masterGain) return;
@@ -390,6 +404,9 @@
   if (promptClose) {
     promptClose.addEventListener("click", (event) => {
       event.preventDefault();
+      playRequest += 1;
+      startPending = false;
+      pendingExplicit = false;
       mutedByUser = true;
       setPreference("off");
       hidePrompt();

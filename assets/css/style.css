@@ -434,12 +434,19 @@ ul {
 .eq i:nth-child(3) { animation-delay: 0.34s; }
 .eq i:nth-child(4) { animation-delay: 0.1s; }
 .audio-toggle.is-playing .eq i,
+.audio-toggle.is-loading .eq i,
 .audio-prompt .eq i {
   animation: eqPulse 1.2s ease-in-out infinite;
-  opacity: 1;
 }
 .audio-toggle.is-playing .eq i {
   background: var(--red);
+  opacity: 1;
+}
+.audio-toggle.is-loading .eq i {
+  opacity: 0.62;
+}
+.audio-prompt .eq i {
+  opacity: 1;
 }
 .audio-prompt {
   position: fixed;
