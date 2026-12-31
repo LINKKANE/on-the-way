@@ -1,8 +1,8 @@
-/* 《途中》— original score 《微光 / A LITTLE LIGHT》.
-   Web Audio loops the decoded 96-second buffer sample-accurately, so there is
-   no MP3 padding between repeats.  Browsers may refuse audible autoplay until
-   the visitor interacts; we try first, fall back to a quiet invitation, and
-   let the first gesture start the loop.  A saved "off" choice is respected. */
+/* 《途中》— background music 《12月31日》.
+   Web Audio loops the decoded buffer sample-accurately, so there is no MP3
+   padding between repeats.  Browsers may refuse audible autoplay until the
+   visitor interacts; we try first, fall back to a quiet invitation, and let
+   the first gesture start the loop.  A saved "off" choice is respected. */
 (() => {
   "use strict";
 
@@ -19,7 +19,7 @@
   const FADE_IN_SECONDS = 2.4;
   const FADE_OUT_SECONDS = 0.5;
   const PREF_KEY = "otw-audio-preference";
-  const AUDIO_URL = new URL("assets/audio/a-little-light.mp3", doc.baseURI).href;
+  const AUDIO_URL = new URL("assets/audio/december-31.mp3", doc.baseURI).href;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 
   let preference = null;
@@ -57,7 +57,7 @@
   function syncUI(playing) {
     toggle.classList.toggle("is-playing", playing);
     toggle.setAttribute("aria-pressed", playing ? "true" : "false");
-    toggle.title = playing ? "暂停配乐《微光》" : "播放配乐《微光》";
+    toggle.title = playing ? "暂停配乐《12月31日》" : "播放配乐《12月31日》";
     if (promptPlay) promptPlay.disabled = playing;
     if ("mediaSession" in navigator) {
       try {
@@ -72,8 +72,7 @@
     if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: "微光",
-        artist: "LINKKANE",
+        title: "12月31日",
         album: "途中 / ON THE WAY",
         artwork: [
           {
@@ -98,7 +97,7 @@
     toggle.classList.toggle("is-loading", loading);
     toggle.setAttribute("aria-busy", loading ? "true" : "false");
     if (promptLabel) {
-      promptLabel.textContent = loading ? "ORIGINAL SCORE / 正在载入" : "ORIGINAL SCORE / 点击播放";
+      promptLabel.textContent = loading ? "MUSIC / 正在载入" : "MUSIC / 点击播放";
     }
   }
 

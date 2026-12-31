@@ -45,13 +45,13 @@
 - 尊重 `prefers-reduced-motion` 设置
 - 页面进度条与回到顶部
 - 分享卡片（Open Graph / Twitter Card）、站点地图、robots.txt
-- 原创配乐《微光 / A LITTLE LIGHT》循环播放；页首按钮与左下角提示均可开启、暂停，选择会记住
+- 背景配乐《12月31日》循环播放；页首按钮与左下角提示均可开启、暂停，选择会记住
 
 ## 配乐
 
-《微光 / A LITTLE LIGHT》是为这本摄影集制作的原创氛围配乐：96 秒、80 BPM、D 大调，钢琴、柔和铺底与稀疏钟音。全曲按循环长度作曲，四段和声循环，尾音回到开头时不会出现静音或淡出。它由 `tools/generate_music.py` 合成，以约 1.6 MB 的 MP3 随站点发布，不依赖外链或第三方音乐服务。
+站点使用 `assets/audio/december-31.mp3` 作为背景音乐，曲名为《12月31日》，约 4 分 52 秒、4.7 MB，由站点作者提供。文件随站点发布，不依赖外链或第三方音乐服务。
 
-播放使用 Web Audio API：浏览器先把 MP3 解码成精确的 96 秒缓冲区，再由循环缓冲区无缝衔接，因此 MP3 的帧填充不会进入重复段。暂停时会先淡出再挂起音频上下文，继续时从原位置恢复。
+播放使用 Web Audio API：浏览器先把 MP3 解码为完整的 AudioBuffer，再由循环缓冲区重复播放，因此 MP3 的帧填充不会进入重复段。暂停时会先淡出再挂起音频上下文，继续时从原位置恢复。
 
 浏览器的声音自动播放策略要求站点在无交互时保持安静。因此页面加载后会先尝试播放；若被拦截，左下角会出现一张小提示卡，第一次点击、触摸或按键也会开始播放。页首的「配乐」按钮可随时暂停/继续，暂停后浏览器会记住这个选择，下次访问不会自动播放。页首图标与提示卡只在播放时显示律动状态。
 
@@ -81,7 +81,7 @@ python -m http.server 8080
 │  ├─ js/app.js                # 整行排版、筛选、灯箱、目录、滚动导航
 │  ├─ js/audio.js              # 配乐：自动播放尝试、回落提示、首次交互启动、记忆偏好
 │  ├─ audio/
-│  │  └─ a-little-light.mp3    # 原创配乐《微光》（96 秒循环）
+│  │  └─ december-31.mp3       # 背景配乐《12月31日》
 │  ├─ fonts/                   # 自托管字体子集（OFL）与许可文本
 │  └─ images/
 │     ├─ thumb/001.webp …      # 长边 ≤ 1200，书籍画廊使用
@@ -96,7 +96,6 @@ python -m http.server 8080
 │  ├─ image_manifest.json      # 影像是如何生成的
 │  ├─ build_images.py          # 生成 WebP 轻量版、封面与分享卡片
 │  ├─ build_site.py            # 生成 index.html、data/photos.js、sitemap 等
-│  ├─ generate_music.py        # 合成并编码原创配乐《微光》
 │  ├─ download_fonts.py        # 按页面用字收集中文子集并下载 OFL 字体
 │  └─ make_brand_assets.py     # 生成颗粒、favicon、Apple 图标
 ├─ .nojekyll
@@ -131,16 +130,6 @@ python tools/build_images.py
 python tools/download_fonts.py
 ```
 
-配乐重新生成需要 `numpy` 与 `soundfile`：
-
-```powershell
-pip install numpy soundfile
-python tools/generate_music.py
-python tools/build_site.py
-```
-
-配乐脚本使用固定随机种子，因此可以逐样本复现；输出是 44.1 kHz 立体声 MP3，时长 96 秒。
-
 ## 部署到 GitHub Pages
 
 站点位于仓库根目录，直接发布 `main` 分支即可：
@@ -164,4 +153,4 @@ python tools/build_site.py
 
 摄影作品 © 2026 LINKKANE. All rights reserved.
 
-本仓库中的图片、版式、文字与原创配乐《微光》用于展示作者本人 2026 年摄影作品。图片、摄影集文案与配乐全部权利归作者所有，转载、复制、二次发布或商业使用前请先取得作者许可。字体遵循各自的 OFL 许可；代码可自由用于个人学习与参考。
+本仓库中的图片、版式、文字用于展示作者本人 2026 年摄影作品。配乐《12月31日》由作者提供，其权利归原权利人所有。字体遵循各自的 OFL 许可；代码可自由用于个人学习与参考。
