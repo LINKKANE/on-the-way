@@ -1,0 +1,14 @@
+# Local build scratch and browser profiles
+_work/
+_tools/
+build_contacts.py
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
